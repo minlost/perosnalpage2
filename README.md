@@ -93,6 +93,14 @@ username works, the password is `INFO_PASSWORD`. Without that variable the page
 stays locked. Links are stored as one JSON file in a private Vercel Blob store
 connected to the project; local dev uses `.data/info-links.json`.
 
+## /brain
+
+Private overview of a home server, behind HTTP Basic Auth like `/info`; the
+password is `BRAIN_PASSWORD`. The page only renders what the server sends to
+`POST /api/brain` with a bearer token (`BRAIN_TOKEN_SHA256` holds the token's
+SHA-256). The data lives in the same private Blob store, never in this repo;
+local dev uses `.data/brain.json`.
+
 ## /flaska
 
 Spin-the-bottle party game (public, Czech). Runs entirely in the browser; player
