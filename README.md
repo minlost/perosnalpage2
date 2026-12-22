@@ -92,3 +92,8 @@ Private link list at `/info`, behind HTTP Basic Auth ([proxy.ts](proxy.ts)); any
 username works, the password is `INFO_PASSWORD`. Without that variable the page
 stays locked. Links are stored as one JSON file in a private Vercel Blob store
 connected to the project; local dev uses `.data/info-links.json`.
+
+## /flaska
+
+Spin-the-bottle party game (public, Czech). Runs entirely in the browser; player
+names are kept in `localStorage` only.
