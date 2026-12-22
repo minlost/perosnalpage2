@@ -85,3 +85,10 @@ Driven entirely from [lib/site.ts](lib/site.ts):
 
 The production origin defaults to `https://vaclavvlcek.cz`. Override per
 environment with `NEXT_PUBLIC_SITE_URL` (no trailing slash).
+
+## /info
+
+Private link list at `/info`, behind HTTP Basic Auth ([proxy.ts](proxy.ts)); any
+username works, the password is `INFO_PASSWORD`. Without that variable the page
+stays locked. Links are stored as one JSON file in a private Vercel Blob store
+connected to the project; local dev uses `.data/info-links.json`.
