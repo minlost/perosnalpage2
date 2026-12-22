@@ -144,12 +144,14 @@ export default async function BrainPage() {
 
 function Summary({ jobs }: { jobs: BrainJob[] }) {
   const failed = jobs.filter((job) => job.state === "error");
+  const unknown = jobs.filter((job) => job.state === "unknown").length;
   return (
     <p className="text-sm">
       {`Automatizací: ${jobs.length}. `}
       {failed.length > 0
         ? `Chybu hlásí: ${failed.map((job) => job.title).join(", ")}.`
         : "Žádná nehlásí chybu."}
+      {unknown > 0 && ` Zatím neověřeno: ${unknown}.`}
     </p>
   );
 }
